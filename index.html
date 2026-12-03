@@ -168,6 +168,24 @@
       <ul class="cards">
         <li class="card">
           <figure class="card-visual is-diagram">
+            <svg viewBox="0 0 960 540" role="img" aria-labelledby="dg-ss-card-title" xmlns="http://www.w3.org/2000/svg"><title id="dg-ss-card-title">StockSafe: store pickup and register sale requests go to a Spring Boot service with 4 concurrency strategies, which changes stock in PostgreSQL with conditional updates and writes events to an outbox that publishes them to Pub/Sub.</title><rect class="dg-box" x="40" y="50" width="400" height="200" rx="22"/><text class="dg-title" x="240" y="144" text-anchor="middle">Store requests</text><text class="dg-sub" x="240" y="190" text-anchor="middle">pickups and register sales</text><rect class="dg-box-accent" x="520" y="50" width="400" height="200" rx="22"/><text class="dg-title" x="720" y="144" text-anchor="middle">Spring Boot</text><text class="dg-sub" x="720" y="190" text-anchor="middle">4 concurrency strategies</text><rect class="dg-box" x="520" y="290" width="400" height="200" rx="22"/><text class="dg-title" x="720" y="384" text-anchor="middle">PostgreSQL</text><text class="dg-sub" x="720" y="430" text-anchor="middle">conditional updates</text><rect class="dg-box" x="40" y="290" width="400" height="200" rx="22"/><text class="dg-title" x="240" y="384" text-anchor="middle">Outbox</text><text class="dg-sub" x="240" y="430" text-anchor="middle">events to Pub/Sub</text><line class="dg-arrow" x1="446" y1="150" x2="492.0" y2="150.0"/><polygon class="dg-head" points="514.0,150.0 492.0,163.0 492.0,137.0"/><line class="dg-arrow" x1="720" y1="256" x2="720.0" y2="262.0"/><polygon class="dg-head" points="720.0,284.0 707.0,262.0 733.0,262.0"/><line class="dg-arrow" x1="514" y1="390" x2="468.0" y2="390.0"/><polygon class="dg-head" points="446.0,390.0 468.0,377.0 468.0,403.0"/></svg>
+          </figure>
+          <div class="card-head">
+            <h3>StockSafe</h3>
+            <span class="card-date">Dec 2026</span>
+          </div>
+          <p>A Java and Spring Boot service that keeps per-store stock correct when store pickups and register sales hit the same units at once. In a flash sale of 1,000 requests for 100 units, naive read-then-write oversold 900 units, while an atomic conditional update sold exactly 100 at about 1.6x the throughput of row locking. Idempotent order confirms, a transactional outbox to Pub/Sub, and 89 tests in CI.</p>
+          <ul class="tags">
+            <li>Java</li><li>Spring Boot</li><li>PostgreSQL</li><li>Concurrency</li><li>Testcontainers</li>
+          </ul>
+          <p class="card-links">
+            <a href="/projects/stocksafe.html">Details<span class="visually-hidden">: StockSafe</span></a>
+            <a href="https://github.com/Kadaru242003/stocksafe">GitHub<span class="visually-hidden">: StockSafe</span></a>
+          </p>
+        </li>
+
+        <li class="card">
+          <figure class="card-visual is-diagram">
             <svg viewBox="0 0 960 540" role="img" aria-labelledby="dg-rc-card-title" xmlns="http://www.w3.org/2000/svg"><title id="dg-rc-card-title">RiskCheck: a risk engine with 4 models is backtested on 5 portfolios over 4,529 trading days, and exposed through an MCP server with 4 tools to LLM copilots answering 1,200 questions.</title><rect class="dg-box-accent" x="40" y="50" width="400" height="200" rx="22"/><text class="dg-title" x="240" y="144" text-anchor="middle">Risk engine</text><text class="dg-sub" x="240" y="190" text-anchor="middle">4 models</text><rect class="dg-box" x="520" y="50" width="400" height="200" rx="22"/><text class="dg-title" x="720" y="144" text-anchor="middle">Backtests</text><text class="dg-sub" x="720" y="190" text-anchor="middle">5 portfolios, 4,529 days</text><rect class="dg-box" x="40" y="290" width="400" height="200" rx="22"/><text class="dg-title" x="240" y="384" text-anchor="middle">MCP server</text><text class="dg-sub" x="240" y="430" text-anchor="middle">4 tools</text><rect class="dg-box" x="520" y="290" width="400" height="200" rx="22"/><text class="dg-title" x="720" y="384" text-anchor="middle">LLM copilots</text><text class="dg-sub" x="720" y="430" text-anchor="middle">1,200 answers</text><line class="dg-arrow" x1="446" y1="150" x2="492.0" y2="150.0"/><polygon class="dg-head" points="514.0,150.0 492.0,163.0 492.0,137.0"/><line class="dg-arrow" x1="240" y1="256" x2="240.0" y2="262.0"/><polygon class="dg-head" points="240.0,284.0 227.0,262.0 253.0,262.0"/><line class="dg-arrow" x1="446" y1="390" x2="492.0" y2="390.0"/><polygon class="dg-head" points="514.0,390.0 492.0,403.0 492.0,377.0"/></svg>
           </figure>
           <div class="card-head">
@@ -392,7 +410,7 @@
         </div>
         <div>
           <dt>Engineering</dt>
-          <dd>FastAPI, React, Redis, MySQL, MongoDB, Apache Spark, Docker, Kubernetes, AWS (S3, RDS, Glue), GCP Cloud Run and Cloud SQL, GitHub Actions CI</dd>
+          <dd>Spring Boot, FastAPI, React, Node.js, Redis, PostgreSQL, MySQL, MongoDB, Apache Spark, Docker, Kubernetes, AWS (S3, RDS, Glue), GCP Cloud Run and Cloud SQL, GitHub Actions CI, JUnit 5, Testcontainers</dd>
         </div>
       </dl>
     </section>

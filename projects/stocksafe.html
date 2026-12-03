@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StockSafe | Harshith Kadaru</title>
+  <meta name="description" content="A Spring Boot service that keeps per-store stock correct when store pickups, register sales, and cancellations hit the same units at the same moment.">
+  <meta name="author" content="Harshith Kadaru">
+  <link rel="canonical" href="https://kadaru242003.github.io/projects/stocksafe.html">
+  <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1113" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://kadaru242003.github.io/projects/stocksafe.html">
+  <meta property="og:title" content="StockSafe | Harshith Kadaru">
+  <meta property="og:description" content="A Spring Boot service that keeps per-store stock correct when store pickups, register sales, and cancellations hit the same units at the same moment.">
+  <meta property="og:image" content="https://kadaru242003.github.io/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script>
+    document.documentElement.classList.add("js");
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Primary">
+      <a class="brand" href="/">Harshith Kadaru</a>
+      <ul class="nav-links">
+        <li><a href="/#experience">Experience</a></li>
+        <li><a href="/#projects" aria-current="page">Projects</a></li>
+        <li><a href="/#education">Education</a></li>
+        <li><a href="/#skills">Skills</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme" hidden>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <article class="container">
+      <header class="detail-header">
+        <a class="back" href="/#projects">Back to all projects</a>
+        <h1>StockSafe</h1>
+        <p class="detail-meta">Java inventory service &middot; Dec 2026</p>
+        <p class="lede">A Spring Boot service that keeps per-store stock correct when store pickups, register sales, and cancellations hit the same units at the same moment.</p>
+        <p class="card-links">
+          <a href="https://github.com/Kadaru242003/stocksafe">GitHub<span class="visually-hidden">: StockSafe</span></a>
+        </p>
+        <figure class="detail-visual is-diagram"><svg class="chart" viewBox="0 0 720 420" role="img" aria-labelledby="ch-ss-title ch-ss-desc" xmlns="http://www.w3.org/2000/svg"><title id="ch-ss-title">Reservations accepted in a flash sale of 1,000 requests for 100 units</title><desc id="ch-ss-desc">Median of 5 trials, 1,000 requests for 100 units in stock. Naive read-then-write accepted 1,000, row locking 100, optimistic locking 100, and the atomic update 100.</desc><line class="ch-grid" x1="90" y1="330" x2="600" y2="330"/><text class="ch-tick" x="80" y="335" text-anchor="end">0</text><line class="ch-grid" x1="90" y1="262.5" x2="600" y2="262.5"/><text class="ch-tick" x="80" y="267.5" text-anchor="end">250</text><line class="ch-grid" x1="90" y1="195" x2="600" y2="195"/><text class="ch-tick" x="80" y="200" text-anchor="end">500</text><line class="ch-grid" x1="90" y1="127.5" x2="600" y2="127.5"/><text class="ch-tick" x="80" y="132.5" text-anchor="end">750</text><line class="ch-grid" x1="90" y1="60" x2="600" y2="60"/><text class="ch-tick" x="80" y="65" text-anchor="end">1,000</text><path class="ch-s1" d="M121.75,330 V64 Q121.75,60 125.75,60 H181.75 Q185.75,60 185.75,64 V330 Z"/><text class="ch-value" x="153.75" y="50" text-anchor="middle">1,000</text><text class="ch-cat" x="153.75" y="358" text-anchor="middle">Naive</text><path class="ch-s1" d="M249.25,330 V307 Q249.25,303 253.25,303 H309.25 Q313.25,303 313.25,307 V330 Z"/><text class="ch-value" x="281.25" y="293" text-anchor="middle">100</text><text class="ch-cat" x="281.25" y="358" text-anchor="middle">Row lock</text><path class="ch-s1" d="M376.75,330 V307 Q376.75,303 380.75,303 H436.75 Q440.75,303 440.75,307 V330 Z"/><text class="ch-value" x="408.75" y="293" text-anchor="middle">100</text><text class="ch-cat" x="408.75" y="358" text-anchor="middle">Optimistic</text><path class="ch-s1" d="M504.25,330 V307 Q504.25,303 508.25,303 H564.25 Q568.25,303 568.25,307 V330 Z"/><text class="ch-value" x="536.25" y="293" text-anchor="middle">100</text><text class="ch-cat" x="536.25" y="358" text-anchor="middle">Atomic</text><line class="ch-axis" x1="90" y1="330" x2="600" y2="330"/><line class="ch-ref" x1="90" y1="303" x2="600" y2="303"/><text class="ch-tick" x="608" y="308">100 in stock</text><text class="ch-axis-title" x="345" y="392" text-anchor="middle">Strategy</text><text class="ch-axis-title" transform="translate(22 195) rotate(-90)" text-anchor="middle">Reservations accepted</text></svg><table class="visually-hidden"><caption>Reservations accepted in a flash sale of 1,000 requests for 100 units (median of 5 trials)</caption><thead><tr><th scope="col">Strategy</th><th scope="col">Reservations accepted</th></tr></thead><tbody><tr><th scope="row">Naive</th><td>1,000</td></tr><tr><th scope="row">Row lock</th><td>100</td></tr><tr><th scope="row">Optimistic</th><td>100</td></tr><tr><th scope="row">Atomic</th><td>100</td></tr></tbody></table></figure>
+      </header>
+
+      <div class="detail-body">
+      <section class="section reveal" aria-labelledby="problem-title">
+        <h2 id="problem-title">Problem</h2>
+        <p>A store has 1 unit of a jacket left. At the same moment, a customer reserves it online for pickup and a cashier rings it up at the register. If the service reads the stock, decides in Java, and writes back without protection, both can succeed. That is overselling, and it ends in a cancelled order.</p>
+        <p>I built StockSafe to measure how often that happens under load, and which designs prevent it.</p>
+      </section>
+
+      <section class="section reveal" aria-labelledby="built-title">
+        <h2 id="built-title">What I built</h2>
+        <ul class="bullets">
+          <li>A Spring Boot service with PostgreSQL and Flyway for per-store stock, store-pickup reservations, register sales, and orders.</li>
+          <li>4 concurrency strategies behind one interface: naive read-then-write, row locking (SELECT ... FOR UPDATE), optimistic locking with up to 5 retries, and one atomic conditional update.</li>
+          <li>Conditional updates for every status change, so a confirm, a cancel, and an expiry racing on the same reservation have exactly one winner.</li>
+          <li>Idempotent order confirms with an Idempotency-Key header, and an expiry job that uses SKIP LOCKED.</li>
+          <li>A transactional outbox: order and stock events are written in the same transaction as the change and published to Google Pub/Sub by a relay job, with at-least-once delivery.</li>
+          <li>A JDK-only load harness and scripts that run each strategy 5 times after a warm-up and generate the results table.</li>
+        </ul>
+      </section>
+
+      <section class="section reveal" aria-labelledby="results-title">
+        <h2 id="results-title">Results</h2>
+        <ul class="bullets">
+          <li>In a flash sale of 1,000 requests for 100 units, naive read-then-write accepted all 1,000 and oversold 900 units in every one of 5 trials.</li>
+          <li>Row locking, optimistic locking, and the atomic update never oversold.</li>
+          <li>The atomic update handled 1,831 requests per second (median), about 1.6x row locking (1,119), with a p99 latency of 520 ms vs 841 ms.</li>
+          <li>In a mixed rush of 500 pickup reservations and 300 register sales on 300 units, optimistic locking gave up on 556 requests and left 56 units unsold. The atomic update sold all 300 with no oversells.</li>
+          <li>89 tests with JUnit 5 and Testcontainers, including 200-thread invariant tests and confirm, cancel, and expire race tests, pass in GitHub Actions CI.</li>
+        </ul>
+      </section>
+
+      <section class="section reveal" aria-labelledby="lesson-title">
+        <h2 id="lesson-title">Lesson</h2>
+        <p>Letting the database check and update stock in one statement was both the safest and the fastest design here. Optimistic locking never oversold, but under heavy contention it gave up on requests and left stock unsold.</p>
+      </section>
+
+      <section class="section reveal" aria-labelledby="limits-title">
+        <h2 id="limits-title">Limits</h2>
+        <p>Measured on one laptop with synthetic load and one PostgreSQL instance, so the throughput numbers hold for this setup only. Pub/Sub was tested against the local emulator, not a deployed Google Cloud project.</p>
+      </section>
+
+      <section class="section reveal" aria-labelledby="stack-title">
+        <h2 id="stack-title">Stack</h2>
+        <ul class="tags"><li>Java 21</li><li>Spring Boot</li><li>PostgreSQL</li><li>Flyway</li><li>Google Pub/Sub</li><li>JUnit 5</li><li>Testcontainers</li><li>Docker</li><li>GitHub Actions CI</li></ul>
+      </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Harshith Kadaru</p>
+      <p><a href="/">Home</a></p>
+    </div>
+  </footer>
+
+  <script src="/script.js" defer></script>
+</body>
+</html>

@@ -1115,6 +1115,12 @@ img {
   stroke-width: 1.5;
 }
 
+.ch-ref {
+  stroke: var(--muted);
+  stroke-width: 2;
+  stroke-dasharray: 6 6;
+}
+
 .chart text {
   font-family: var(--font-body);
 }

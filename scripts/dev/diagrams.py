@@ -184,3 +184,78 @@ def claimcheck_results_chart(prefix):
              '<tbody><tr><th scope="row">GPT-OSS 120B</th><td>57%</td><td>14%</td></tr>'
              '<tr><th scope="row">GPT-OSS 20B</th><td>60%</td><td>22%</td></tr></tbody></table>')
     return svg + table
+
+
+def stocksafe(prefix):
+    tid = f"{prefix}-title"
+    body = "".join([
+        _box(40, 50, 400, 200, "Store requests", "pickups and register sales"),
+        _box(520, 50, 400, 200, "Spring Boot", "4 concurrency strategies", accent=True),
+        _box(520, 290, 400, 200, "PostgreSQL", "conditional updates"),
+        _box(40, 290, 400, 200, "Outbox", "events to Pub/Sub"),
+        _arrow(446, 150, 514, 150),
+        _arrow(720, 256, 720, 284),
+        _arrow(514, 390, 446, 390),
+    ])
+    return (
+        f'<svg viewBox="0 0 960 540" role="img" aria-labelledby="{tid}" xmlns="http://www.w3.org/2000/svg">'
+        f'<title id="{tid}">StockSafe: store pickup and register sale requests go to a Spring Boot service with 4 '
+        f"concurrency strategies, which changes stock in PostgreSQL with conditional updates and writes events to an "
+        f"outbox that publishes them to Pub/Sub.</title>"
+        f"{body}</svg>"
+    )
+
+
+def stocksafe_results_chart(prefix):
+    """Column chart: reservations accepted in the flash sale (1,000 requests, 100 units), median of 5 trials.
+
+    Values are the reported results only (1,000, 100, 100, 100). Every bar is labeled, and a dashed line
+    marks the 100 units in stock.
+    """
+    tid, did = f"{prefix}-title", f"{prefix}-desc"
+    data = [("Naive", 1000), ("Row lock", 100), ("Optimistic", 100), ("Atomic", 100)]
+    left, right, top, base = 90, 600, 60, 330
+    vmax = 1000
+    scale = (base - top) / vmax
+    bw = 64
+    parts = []
+    for v in (0, 250, 500, 750, 1000):
+        y = base - v * scale
+        parts.append(f'<line class="ch-grid" x1="{left}" y1="{y:g}" x2="{right}" y2="{y:g}"/>')
+        parts.append(f'<text class="ch-tick" x="{left - 10}" y="{y + 5:g}" text-anchor="end">{v:,}</text>')
+
+    def bar(x, v):
+        h = v * scale
+        y = base - h
+        r = 4
+        d = (f"M{x},{base} V{y + r:g} Q{x},{y:g} {x + r},{y:g} H{x + bw - r} "
+             f"Q{x + bw},{y:g} {x + bw},{y + r:g} V{base} Z")
+        return (f'<path class="ch-s1" d="{d}"/>'
+                f'<text class="ch-value" x="{x + bw / 2:g}" y="{y - 10:g}" text-anchor="middle">{v:,}</text>')
+
+    width = right - left
+    slot = width / len(data)
+    for i, (name, v) in enumerate(data):
+        c = left + slot * (i + 0.5)
+        parts.append(bar(c - bw / 2, v))
+        parts.append(f'<text class="ch-cat" x="{c:g}" y="{base + 28}" text-anchor="middle">{name}</text>')
+    parts.append(f'<line class="ch-axis" x1="{left}" y1="{base}" x2="{right}" y2="{base}"/>')
+    ref_y = base - 100 * scale
+    parts.append(f'<line class="ch-ref" x1="{left}" y1="{ref_y:g}" x2="{right}" y2="{ref_y:g}"/>')
+    parts.append(f'<text class="ch-tick" x="{right + 8}" y="{ref_y + 5:g}">100 in stock</text>')
+    parts.append(f'<text class="ch-axis-title" x="{left + width / 2:g}" y="{base + 62}" text-anchor="middle">'
+                 f'Strategy</text>')
+    parts.append(f'<text class="ch-axis-title" transform="translate(22 {(top + base) / 2:g}) rotate(-90)" '
+                 f'text-anchor="middle">Reservations accepted</text>')
+    desc = ("Median of 5 trials, 1,000 requests for 100 units in stock. Naive read-then-write accepted 1,000, "
+            "row locking 100, optimistic locking 100, and the atomic update 100.")
+    svg = (f'<svg class="chart" viewBox="0 0 720 420" role="img" aria-labelledby="{tid} {did}" '
+           f'xmlns="http://www.w3.org/2000/svg">'
+           f'<title id="{tid}">Reservations accepted in a flash sale of 1,000 requests for 100 units</title>'
+           f'<desc id="{did}">{desc}</desc>{"".join(parts)}</svg>')
+    rows = "".join(f'<tr><th scope="row">{n}</th><td>{v:,}</td></tr>' for n, v in data)
+    table = ('<table class="visually-hidden"><caption>Reservations accepted in a flash sale of 1,000 requests '
+             'for 100 units (median of 5 trials)</caption>'
+             '<thead><tr><th scope="col">Strategy</th><th scope="col">Reservations accepted</th></tr></thead>'
+             f'<tbody>{rows}</tbody></table>')
+    return svg + table

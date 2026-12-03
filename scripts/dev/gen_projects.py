@@ -15,6 +15,35 @@ ICON_SUN = '<svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="
 
 PROJECTS = [
     {
+        "slug": "stocksafe",
+        "title": "StockSafe",
+        "meta": "Java inventory service &middot; Dec 2026",
+        "summary": "A Spring Boot service that keeps per-store stock correct when store pickups, register sales, and cancellations hit the same units at the same moment.",
+        "problem": [
+            "A store has 1 unit of a jacket left. At the same moment, a customer reserves it online for pickup and a cashier rings it up at the register. If the service reads the stock, decides in Java, and writes back without protection, both can succeed. That is overselling, and it ends in a cancelled order.",
+            "I built StockSafe to measure how often that happens under load, and which designs prevent it.",
+        ],
+        "built": [
+            "A Spring Boot service with PostgreSQL and Flyway for per-store stock, store-pickup reservations, register sales, and orders.",
+            "4 concurrency strategies behind one interface: naive read-then-write, row locking (SELECT ... FOR UPDATE), optimistic locking with up to 5 retries, and one atomic conditional update.",
+            "Conditional updates for every status change, so a confirm, a cancel, and an expiry racing on the same reservation have exactly one winner.",
+            "Idempotent order confirms with an Idempotency-Key header, and an expiry job that uses SKIP LOCKED.",
+            "A transactional outbox: order and stock events are written in the same transaction as the change and published to Google Pub/Sub by a relay job, with at-least-once delivery.",
+            "A JDK-only load harness and scripts that run each strategy 5 times after a warm-up and generate the results table.",
+        ],
+        "results": [
+            "In a flash sale of 1,000 requests for 100 units, naive read-then-write accepted all 1,000 and oversold 900 units in every one of 5 trials.",
+            "Row locking, optimistic locking, and the atomic update never oversold.",
+            "The atomic update handled 1,831 requests per second (median), about 1.6x row locking (1,119), with a p99 latency of 520 ms vs 841 ms.",
+            "In a mixed rush of 500 pickup reservations and 300 register sales on 300 units, optimistic locking gave up on 556 requests and left 56 units unsold. The atomic update sold all 300 with no oversells.",
+            "89 tests with JUnit 5 and Testcontainers, including 200-thread invariant tests and confirm, cancel, and expire race tests, pass in GitHub Actions CI.",
+        ],
+        "lesson": "Letting the database check and update stock in one statement was both the safest and the fastest design here. Optimistic locking never oversold, but under heavy contention it gave up on requests and left stock unsold.",
+        "limits": "Measured on one laptop with synthetic load and one PostgreSQL instance, so the throughput numbers hold for this setup only. Pub/Sub was tested against the local emulator, not a deployed Google Cloud project.",
+        "stack": ["Java 21", "Spring Boot", "PostgreSQL", "Flyway", "Google Pub/Sub", "JUnit 5", "Testcontainers", "Docker", "GitHub Actions CI"],
+        "links": [("GitHub", "https://github.com/Kadaru242003/stocksafe")],
+    },
+    {
         "slug": "riskcheck",
         "title": "RiskCheck",
         "meta": "Portfolio risk engine and AI copilot study &middot; Oct 2026",
@@ -253,6 +282,8 @@ RB_ALT = "RiskBot screen after an upload, with a table of detected sensitive dat
 
 
 def visual(slug):
+    if slug == "stocksafe":
+        return '<figure class="detail-visual is-diagram">' + diagrams.stocksafe_results_chart("ch-ss") + "</figure>"
     if slug == "claimcheck":
         return '<figure class="detail-visual is-diagram">' + diagrams.claimcheck_results_chart("ch-cc") + "</figure>"
     if slug == "riskcheck":
