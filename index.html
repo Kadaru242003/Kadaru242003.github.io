@@ -168,6 +168,63 @@
       <ul class="cards">
         <li class="card">
           <figure class="card-visual is-diagram">
+            <svg viewBox="0 0 960 540" role="img" aria-labelledby="dg-pg-card-title" xmlns="http://www.w3.org/2000/svg"><title id="dg-pg-card-title">ProcessGuard: a plain-language question goes to code that decides the answer from stored results only, then to an explanation that cites claims instead of typing numbers, then to a verifier that runs 12 checks.</title><rect class="dg-box" x="40" y="50" width="400" height="200" rx="22"/><text class="dg-title" x="240" y="144" text-anchor="middle">Question</text><text class="dg-sub" x="240" y="190" text-anchor="middle">in plain language</text><rect class="dg-box-accent" x="520" y="50" width="400" height="200" rx="22"/><text class="dg-title" x="720" y="144" text-anchor="middle">Code decides</text><text class="dg-sub" x="720" y="190" text-anchor="middle">from stored results only</text><rect class="dg-box" x="520" y="290" width="400" height="200" rx="22"/><text class="dg-title" x="720" y="384" text-anchor="middle">Explanation</text><text class="dg-sub" x="720" y="430" text-anchor="middle">cites claims, no numbers</text><rect class="dg-box" x="40" y="290" width="400" height="200" rx="22"/><text class="dg-title" x="240" y="384" text-anchor="middle">Verifier</text><text class="dg-sub" x="240" y="430" text-anchor="middle">12 checks</text><line class="dg-arrow" x1="446" y1="150" x2="492.0" y2="150.0"/><polygon class="dg-head" points="514.0,150.0 492.0,163.0 492.0,137.0"/><line class="dg-arrow" x1="720" y1="256" x2="720.0" y2="262.0"/><polygon class="dg-head" points="720.0,284.0 707.0,262.0 733.0,262.0"/><line class="dg-arrow" x1="514" y1="390" x2="468.0" y2="390.0"/><polygon class="dg-head" points="446.0,390.0 468.0,377.0 468.0,403.0"/></svg>
+          </figure>
+          <div class="card-head">
+            <h3>ProcessGuard</h3>
+            <span class="card-date">Dec 2026</span>
+          </div>
+          <p>Answers plain-language questions about wastewater treatment simulations, where code, not the language model, computes and checks every number. On a 60-question test run once, the same model picked the right scenario in 14 of 15 cases inside ProcessGuard vs 6 of 15 on its own, and wrote 0 numbers that match no stored value vs 20. Submitted to the Zyrelyx Global AI Hackathon.</p>
+          <ul class="tags">
+            <li>Python</li><li>LLM evaluation</li><li>MCP servers</li><li>React</li><li>Docker</li>
+          </ul>
+          <p class="card-links">
+            <a href="/projects/processguard.html">Details<span class="visually-hidden">: ProcessGuard</span></a>
+            <a href="https://github.com/Kadaru242003/processguard">GitHub<span class="visually-hidden">: ProcessGuard</span></a>
+            <a href="https://kadaru-processguard.hf.space">Live Demo<span class="visually-hidden">: ProcessGuard</span></a>
+            <a href="https://youtu.be/uWAx0ZsSGZ4">Video<span class="visually-hidden">: ProcessGuard</span></a>
+          </p>
+          <p class="note">The demo runs on fixed rules only, with no model. The results above were measured with a model on, on earlier code.</p>
+        </li>
+
+        <li class="card">
+          <figure class="card-visual is-diagram">
+            <svg viewBox="0 0 960 540" role="img" aria-labelledby="dg-er-card-title" xmlns="http://www.w3.org/2000/svg"><title id="dg-er-card-title">EvidenceRoute: a question passes 4 input guardrail rules, then a logistic regression router sends it to one of 3 strategies built by teammates, which gives a cited answer from 75 SEC filings.</title><rect class="dg-box-accent" x="40" y="50" width="400" height="200" rx="22"/><text class="dg-title" x="240" y="144" text-anchor="middle">Guardrails</text><text class="dg-sub" x="240" y="190" text-anchor="middle">4 input rules</text><rect class="dg-box-accent" x="520" y="50" width="400" height="200" rx="22"/><text class="dg-title" x="720" y="144" text-anchor="middle">Router</text><text class="dg-sub" x="720" y="190" text-anchor="middle">logistic regression</text><rect class="dg-box" x="520" y="290" width="400" height="200" rx="22"/><text class="dg-title" x="720" y="384" text-anchor="middle">3 strategies</text><text class="dg-sub" x="720" y="430" text-anchor="middle">built by teammates</text><rect class="dg-box" x="40" y="290" width="400" height="200" rx="22"/><text class="dg-title" x="240" y="384" text-anchor="middle">Cited answer</text><text class="dg-sub" x="240" y="430" text-anchor="middle">from 75 SEC filings</text><line class="dg-arrow" x1="446" y1="150" x2="492.0" y2="150.0"/><polygon class="dg-head" points="514.0,150.0 492.0,163.0 492.0,137.0"/><line class="dg-arrow" x1="720" y1="256" x2="720.0" y2="262.0"/><polygon class="dg-head" points="720.0,284.0 707.0,262.0 733.0,262.0"/><line class="dg-arrow" x1="514" y1="390" x2="468.0" y2="390.0"/><polygon class="dg-head" points="446.0,390.0 468.0,377.0 468.0,403.0"/></svg>
+          </figure>
+          <div class="card-head">
+            <h3>EvidenceRoute</h3>
+            <span class="card-date">Dec 2026</span>
+          </div>
+          <p>A team project (4 people, GW course) that answers questions about 75 SEC 10-K filings with citations, and routes each question to one of three research strategies. My parts: the benchmark, the routers, the integration, the guardrails, and the Docker and CI/CD work. My logistic regression router got 18 of 21 held-out questions right. A fine-tuned DistilBERT missed the success bar I had set in advance, so I kept the simpler model.</p>
+          <ul class="tags">
+            <li>Python</li><li>PyTorch</li><li>RAG</li><li>Docker</li><li>GitHub Actions CI/CD</li>
+          </ul>
+          <p class="card-links">
+            <a href="/projects/evidenceroute.html">Details<span class="visually-hidden">: EvidenceRoute</span></a>
+            <a href="https://github.com/ibrahimhamza01/EvidenceRoute">Team GitHub<span class="visually-hidden">: EvidenceRoute</span></a>
+          </p>
+        </li>
+
+        <li class="card">
+          <figure class="card-visual is-diagram">
+            <svg viewBox="0 0 960 540" role="img" aria-labelledby="dg-pod-card-title" xmlns="http://www.w3.org/2000/svg"><title id="dg-pod-card-title">Proof of Done: acceptance criteria from the work item lead to evidence that is suggested and then accepted by a person, fixed rules give the verdict, and the Done gate allows or blocks the move.</title><rect class="dg-box" x="40" y="50" width="400" height="200" rx="22"/><text class="dg-title" x="240" y="144" text-anchor="middle">Criteria</text><text class="dg-sub" x="240" y="190" text-anchor="middle">from the work item</text><rect class="dg-box" x="520" y="50" width="400" height="200" rx="22"/><text class="dg-title" x="720" y="144" text-anchor="middle">Evidence</text><text class="dg-sub" x="720" y="190" text-anchor="middle">suggested, then accepted</text><rect class="dg-box-accent" x="520" y="290" width="400" height="200" rx="22"/><text class="dg-title" x="720" y="384" text-anchor="middle">Fixed rules</text><text class="dg-sub" x="720" y="430" text-anchor="middle">give the verdict</text><rect class="dg-box" x="40" y="290" width="400" height="200" rx="22"/><text class="dg-title" x="240" y="384" text-anchor="middle">Done gate</text><text class="dg-sub" x="240" y="430" text-anchor="middle">allows or blocks</text><line class="dg-arrow" x1="446" y1="150" x2="492.0" y2="150.0"/><polygon class="dg-head" points="514.0,150.0 492.0,163.0 492.0,137.0"/><line class="dg-arrow" x1="720" y1="256" x2="720.0" y2="262.0"/><polygon class="dg-head" points="720.0,284.0 707.0,262.0 733.0,262.0"/><line class="dg-arrow" x1="514" y1="390" x2="468.0" y2="390.0"/><polygon class="dg-head" points="446.0,390.0 468.0,377.0 468.0,403.0"/></svg>
+          </figure>
+          <div class="card-head">
+            <h3>Proof of Done</h3>
+            <span class="card-date">Dec 2026</span>
+          </div>
+          <p>A Jira app that stops work from moving to Done until each acceptance criterion has evidence. AI only suggests what evidence to look for. Fixed rules give the verdict, and a person can override it with a written reason. Runs on Atlassian Forge with no external servers, and 211 automated tests cover the core logic. Submitted to Codegeist 2026.</p>
+          <ul class="tags">
+            <li>JavaScript</li><li>Atlassian Forge</li><li>Jira</li><li>AI agents</li><li>Vitest</li>
+          </ul>
+          <p class="card-links">
+            <a href="/projects/proof-of-done.html">Details<span class="visually-hidden">: Proof of Done</span></a>
+            <a href="https://github.com/Kadaru242003/proof-of-done">GitHub<span class="visually-hidden">: Proof of Done</span></a>
+          </p>
+        </li>
+
+        <li class="card">
+          <figure class="card-visual is-diagram">
             <svg viewBox="0 0 960 540" role="img" aria-labelledby="dg-ss-card-title" xmlns="http://www.w3.org/2000/svg"><title id="dg-ss-card-title">StockSafe: store pickup and register sale requests go to a Spring Boot service with 4 concurrency strategies, which changes stock in PostgreSQL with conditional updates and writes events to an outbox that publishes them to Pub/Sub.</title><rect class="dg-box" x="40" y="50" width="400" height="200" rx="22"/><text class="dg-title" x="240" y="144" text-anchor="middle">Store requests</text><text class="dg-sub" x="240" y="190" text-anchor="middle">pickups and register sales</text><rect class="dg-box-accent" x="520" y="50" width="400" height="200" rx="22"/><text class="dg-title" x="720" y="144" text-anchor="middle">Spring Boot</text><text class="dg-sub" x="720" y="190" text-anchor="middle">4 concurrency strategies</text><rect class="dg-box" x="520" y="290" width="400" height="200" rx="22"/><text class="dg-title" x="720" y="384" text-anchor="middle">PostgreSQL</text><text class="dg-sub" x="720" y="430" text-anchor="middle">conditional updates</text><rect class="dg-box" x="40" y="290" width="400" height="200" rx="22"/><text class="dg-title" x="240" y="384" text-anchor="middle">Outbox</text><text class="dg-sub" x="240" y="430" text-anchor="middle">events to Pub/Sub</text><line class="dg-arrow" x1="446" y1="150" x2="492.0" y2="150.0"/><polygon class="dg-head" points="514.0,150.0 492.0,163.0 492.0,137.0"/><line class="dg-arrow" x1="720" y1="256" x2="720.0" y2="262.0"/><polygon class="dg-head" points="720.0,284.0 707.0,262.0 733.0,262.0"/><line class="dg-arrow" x1="514" y1="390" x2="468.0" y2="390.0"/><polygon class="dg-head" points="446.0,390.0 468.0,377.0 468.0,403.0"/></svg>
           </figure>
           <div class="card-head">

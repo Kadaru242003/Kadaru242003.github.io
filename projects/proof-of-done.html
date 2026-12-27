@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proof of Done | Harshith Kadaru</title>
+  <meta name="description" content="A Jira app that stops work from moving to Done until each acceptance criterion has evidence behind it.">
+  <meta name="author" content="Harshith Kadaru">
+  <link rel="canonical" href="https://kadaru242003.github.io/projects/proof-of-done.html">
+  <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1113" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://kadaru242003.github.io/projects/proof-of-done.html">
+  <meta property="og:title" content="Proof of Done | Harshith Kadaru">
+  <meta property="og:description" content="A Jira app that stops work from moving to Done until each acceptance criterion has evidence behind it.">
+  <meta property="og:image" content="https://kadaru242003.github.io/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script>
+    document.documentElement.classList.add("js");
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Primary">
+      <a class="brand" href="/">Harshith Kadaru</a>
+      <ul class="nav-links">
+        <li><a href="/#experience">Experience</a></li>
+        <li><a href="/#projects" aria-current="page">Projects</a></li>
+        <li><a href="/#education">Education</a></li>
+        <li><a href="/#skills">Skills</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme" hidden>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <article class="container">
+      <header class="detail-header">
+        <a class="back" href="/#projects">Back to all projects</a>
+        <h1>Proof of Done</h1>
+        <p class="detail-meta">Jira app, submitted to Codegeist 2026 &middot; Dec 2026</p>
+        <p class="lede">A Jira app that stops work from moving to Done until each acceptance criterion has evidence behind it.</p>
+        <p class="card-links">
+          <a href="https://github.com/Kadaru242003/proof-of-done">GitHub<span class="visually-hidden">: Proof of Done</span></a>
+          <a href="https://kadaru242003.github.io/proof-of-done/testing-instructions.html">Testing guide<span class="visually-hidden">: Proof of Done</span></a>
+          <a href="/projects/claimcheck.html">claimcheck<span class="visually-hidden">: Proof of Done</span></a>
+        </p>
+        <figure class="detail-visual"><img src="/assets/projects/proof-of-done-blocked.webp" srcset="/assets/projects/proof-of-done-blocked-thumb.webp 640w, /assets/projects/proof-of-done-blocked.webp 1305w" sizes="(min-width: 1040px) 976px, 100vw" width="1305" height="368" fetchpriority="high" alt="Jira showing a blocked move to Done. The message says an agent claimed the work is done, but 0 of 2 criteria have evidence. The Proof of Done panel behind it reads Unverified."></figure>
+      </header>
+
+      <div class="detail-body">
+      <section class="section reveal" aria-labelledby="problem-title">
+        <h2 id="problem-title">Problem</h2>
+        <p>In Jira, &quot;Done&quot; is usually taken on trust, whether a person or a coding agent closed the work item.</p>
+        <p>In my claimcheck benchmark, two open-weight models still claimed success on 14% and 22% of unsolvable tasks when they could run the tests. I wanted Jira to ask for the evidence before work closes.</p>
+      </section>
+
+      <section class="section reveal" aria-labelledby="built-title">
+        <h2 id="built-title">What I built</h2>
+        <ul class="bullets">
+          <li>A panel on each work item that reads the acceptance criteria and lists the evidence each one needs. A model hosted by Atlassian suggests the evidence, simple rules take over if it is off or fails, and a person accepts the list.</li>
+          <li>Fixed rules that give the verdict: Verified, Unverified, or Contradicted. They look at six kinds of evidence, such as a linked document, a recorded check, or an open blocker.</li>
+          <li>A Done gate in the Jira workflow. It works out the verdict again and blocks the move unless the item is Verified or a person has overridden it with a written reason.</li>
+          <li>Repeatable verdicts. The evidence is reduced to a snapshot and hashed, and an override stops counting when the evidence it was given for changes.</li>
+          <li>An audit trail in Jira comments. The app stores only the comment IDs, not names or account IDs.</li>
+          <li>A Rovo agent, and a Verify completion action that other agents can call before they claim that work is done. It answers only for items the person asking can see.</li>
+        </ul>
+      </section>
+
+      <section class="section reveal" aria-labelledby="results-title">
+        <h2 id="results-title">Results</h2>
+        <ul class="bullets">
+          <li>Submitted to Codegeist 2026, Atlassian&#x27;s hackathon, in the Apps for Software Teams category and for the Best Agents bonus.</li>
+          <li>Runs on Atlassian Forge with no external servers.</li>
+          <li>211 automated tests cover the core logic against an in-memory Jira.</li>
+          <li>The demo project has 7 work items that cover every outcome, including a blocked move, contradicted evidence, and an override.</li>
+          <li>A clean install on a second Atlassian site and account exposed bugs that the first site had hidden. A review before submission listed 27 findings and led to permission checks on every change made in the panel.</li>
+        </ul>
+      </section>
+
+      <section class="section reveal" aria-labelledby="lesson-title">
+        <h2 id="lesson-title">Lesson</h2>
+        <p>A check should say exactly what it checked. A linked document shows that a document with the right title is there, not what it says.</p>
+      </section>
+
+      <section class="section reveal" aria-labelledby="limits-title">
+        <h2 id="limits-title">Limits</h2>
+        <p>Documents are matched by title only. The app does not read pull requests or builds yet, which software teams would want most. The gate attaches only to projects that do not share their workflow, and Jira does not run it when an item is created in Done or moved between projects.</p>
+      </section>
+
+      <section class="section reveal" aria-labelledby="stack-title">
+        <h2 id="stack-title">Stack</h2>
+        <ul class="tags"><li>JavaScript</li><li>Atlassian Forge</li><li>Jira</li><li>Rovo</li><li>MCP</li><li>Vitest</li><li>GitHub Actions CI</li></ul>
+      </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Harshith Kadaru</p>
+      <p><a href="/">Home</a></p>
+    </div>
+  </footer>
+
+  <script src="/script.js" defer></script>
+</body>
+</html>
