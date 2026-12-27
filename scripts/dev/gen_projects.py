@@ -15,6 +15,104 @@ ICON_SUN = '<svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="
 
 PROJECTS = [
     {
+        "slug": "processguard",
+        "title": "ProcessGuard",
+        "meta": "Submitted to the Zyrelyx Global AI Hackathon &middot; Dec 2026",
+        "summary": "Answers plain-language questions about wastewater treatment simulations, where code, not the language model, computes and checks every number.",
+        "problem": [
+            "Engineers at wastewater plants trade the energy used to blow air into the tanks against ammonia limits. A language model can read their questions, but given the full results table it still picks wrong scenarios and writes numbers that are not in the data.",
+            "I tested whether the same model becomes reliable when it only reads the question and words the answer, and code does everything that decides the result.",
+        ],
+        "built": [
+            "A six-stage pipeline: interpret, validate, compute, decide, explain, and verify. A language model can take part only in reading the question and wording the explanation. The other four stages are deterministic code.",
+            "Explanations that point to numbered claims instead of typing numbers. Code fills in the values and runs 12 checks. A failed explanation gets up to 2 repairs, then fixed text replaces the sections that still fail.",
+            "Traceable answers. Each number links to its source file, JSON path, and SHA-256 hash, and a downloaded answer can be recomputed offline.",
+            "A Python server that uses only the standard library, with a SQLite event log and live progress, and a React and TypeScript interface.",
+            "An MCP server with 3 tools, and an upload path for your own simulation results.",
+            "Spending controls: each model call reserves its worst-case cost first, and a circuit breaker stops calls after repeated failures.",
+        ],
+        "results": [
+            "Main test: 60 questions, hashed before any prompt tuning and run once on Dec 17 with DeepSeek-V4.1-Flash. ProcessGuard picked the right best scenario in 14 of 15 cases. The same model alone, with the full data table, got 6 of 15.",
+            "It named the right set of passing scenarios in 21 of 24 cases vs 3 of 24 for the model alone, and wrote 0 numbers that match no stored value vs 20.",
+            "On ambiguous questions, the model alone recommended something in 5 of 14 cases. ProcessGuard did in 0 of 14, because it asks first.",
+            "Overall, 53 of the 60 answers were right, with a median time of 7.9 seconds.",
+            "A harder sealed set of 80 questions on uploaded files missed my 90% target: 35 of 80 (44%) with DeepSeek and 32 of 80 (40%) with rules only. Neither invented a number.",
+            "On the current code, the verifier accepts 0 of 80 wrong explanations and refuses 4 of 80 right ones in an offline test.",
+            "2,131 automated tests pass on the current code, with 6 skipped.",
+        ],
+        "lesson": "Keeping the model away from the arithmetic fixed the numbers, not the wording. In a live test, a false sentence with no wrong number in it was shown as verified. The check now catches that case, and I switched the public demo to fixed rules only.",
+        "limits": "The data is stored runs of one benchmark simulation (BSM2), not a real plant. The AI coding assistant that helped build ProcessGuard tuned the prompts and also wrote the 60 questions, so the hash proves they were not changed, not that they are independent. On the 40 development questions, the model added no accuracy over the rules. No outside party has evaluated it.",
+        "stack": ["Python", "SQLite", "React", "TypeScript", "MCP", "Hugging Face", "Docker", "Playwright", "GitHub Actions CI"],
+        "links": [
+            ("GitHub", "https://github.com/Kadaru242003/processguard"),
+            ("Live Demo", "https://kadaru-processguard.hf.space"),
+            ("Video", "https://youtu.be/uWAx0ZsSGZ4"),
+        ],
+        "note": "The public demo runs on fixed rules only and calls no model. The model results on this page were measured with a model switched on, on earlier code.",
+    },
+    {
+        "slug": "evidenceroute",
+        "title": "EvidenceRoute",
+        "meta": "Team of 4, DATS 6312 (Generative AI and NLP) at GW &middot; Dec 2026",
+        "summary": "A team course project that answers questions about 75 SEC 10-K filings with citations, and routes each question to the research strategy that fits it. This page covers my parts.",
+        "problem": [
+            "Some questions about annual reports need one filing, such as a company's revenue in one year. Others need a few filings, or all 75. One method for everything is either too weak or too expensive, so the system sends each question to one of three strategies: standard RAG, agentic RAG, or a recursive method.",
+            "I owned the benchmark, the question routers, the integration, the guardrails, and the Docker and CI/CD work. My teammates built the filing pipeline, the retrieval, the three strategies, and the web app.",
+        ],
+        "built": [
+            "A benchmark of 65 questions with 142 gold evidence passages, each checked against the original SEC filings, and split by question template so that a reworded training question never lands in the test set.",
+            "Baseline routers with TF-IDF features (logistic regression and naive Bayes), and a DistilBERT router fine-tuned in a custom PyTorch training loop with 3 seeds.",
+            "A routing dataset of 399 questions from 57 templates, and an Integrated Gradients study of which words drive DistilBERT's predictions.",
+            "The integration that picks a strategy, runs it, and records the route, fallbacks, tokens, and time. A failed strategy gives an explicit error, never a silent switch.",
+            "Guardrails: four input rules refuse off-topic, prompt-injection, investment-advice, and out-of-corpus questions before any model call. A fifth rule withholds an answer with no citations.",
+            "Docker images for the backend and frontend, and a GitHub Actions pipeline that runs the tests, builds both images, runs 7 container smoke tests, and publishes only from main.",
+        ],
+        "results": [
+            "The logistic regression router got 18 of 21 held-out questions right, at about 0.02 ms per question.",
+            "Before the final DistilBERT run I committed a success bar of 3 errors or fewer. It averaged 3.33 errors over 3 seeds, at about 2 ms per question, so I kept logistic regression as the default.",
+            "On 112 generated questions from unseen templates the order flipped: 76.8% for DistilBERT vs 72.3% for logistic regression, a gap within the spread across seeds.",
+            "The guardrails blocked 40 of 41 held-out adversarial questions and refused 0 of 458 answerable in-domain questions. I froze the adversarial set before any rule was written.",
+            "In the team's end-to-end evaluation on the 21 questions, my router matched perfect routing on answer correctness (0.857) and used 35% fewer tokens than running the recursive strategy on everything. That strategy was the most accurate, at 0.905.",
+        ],
+        "lesson": "More training data did not help when it did not read like real questions. Every router trained only on generated questions made more held-out errors than the simple one trained on 44 real questions.",
+        "limits": "21 held-out questions is a small set. One question is about 5 points, so the gaps between systems are not conclusive. The guardrails are keyword rules, and their first version refused some valid questions. A teammate narrowed the rules before the merge, and the guardrail results above are the same on the final code. The app runs locally with Docker Compose. There is no hosted version.",
+        "stack": ["Python", "PyTorch", "DistilBERT", "scikit-learn", "Captum", "pytest", "Docker", "GitHub Actions CI/CD"],
+        "links": [("Team GitHub", "https://github.com/ibrahimhamza01/EvidenceRoute")],
+    },
+    {
+        "slug": "proof-of-done",
+        "title": "Proof of Done",
+        "meta": "Jira app, submitted to Codegeist 2026 &middot; Dec 2026",
+        "summary": "A Jira app that stops work from moving to Done until each acceptance criterion has evidence behind it.",
+        "problem": [
+            "In Jira, \"Done\" is usually taken on trust, whether a person or a coding agent closed the work item.",
+            "In my claimcheck benchmark, two open-weight models still claimed success on 14% and 22% of unsolvable tasks when they could run the tests. I wanted Jira to ask for the evidence before work closes.",
+        ],
+        "built": [
+            "A panel on each work item that reads the acceptance criteria and lists the evidence each one needs. A model hosted by Atlassian suggests the evidence, simple rules take over if it is off or fails, and a person accepts the list.",
+            "Fixed rules that give the verdict: Verified, Unverified, or Contradicted. They look at six kinds of evidence, such as a linked document, a recorded check, or an open blocker.",
+            "A Done gate in the Jira workflow. It works out the verdict again and blocks the move unless the item is Verified or a person has overridden it with a written reason.",
+            "Repeatable verdicts. The evidence is reduced to a snapshot and hashed, and an override stops counting when the evidence it was given for changes.",
+            "An audit trail in Jira comments. The app stores only the comment IDs, not names or account IDs.",
+            "A Rovo agent, and a Verify completion action that other agents can call before they claim that work is done. It answers only for items the person asking can see.",
+        ],
+        "results": [
+            "Submitted to Codegeist 2026, Atlassian's hackathon, in the Apps for Software Teams category and for the Best Agents bonus.",
+            "Runs on Atlassian Forge with no external servers.",
+            "211 automated tests cover the core logic against an in-memory Jira.",
+            "The demo project has 7 work items that cover every outcome, including a blocked move, contradicted evidence, and an override.",
+            "A clean install on a second Atlassian site and account exposed bugs that the first site had hidden. A review before submission listed 27 findings and led to permission checks on every change made in the panel.",
+        ],
+        "lesson": "A check should say exactly what it checked. A linked document shows that a document with the right title is there, not what it says.",
+        "limits": "Documents are matched by title only. The app does not read pull requests or builds yet, which software teams would want most. The gate attaches only to projects that do not share their workflow, and Jira does not run it when an item is created in Done or moved between projects.",
+        "stack": ["JavaScript", "Atlassian Forge", "Jira", "Rovo", "MCP", "Vitest", "GitHub Actions CI"],
+        "links": [
+            ("GitHub", "https://github.com/Kadaru242003/proof-of-done"),
+            ("Testing guide", "https://kadaru242003.github.io/proof-of-done/testing-instructions.html"),
+            ("claimcheck", "/projects/claimcheck.html"),
+        ],
+    },
+    {
         "slug": "stocksafe",
         "title": "StockSafe",
         "meta": "Java inventory service &middot; Dec 2026",
@@ -278,10 +376,16 @@ def ul(items):
 
 FC_ALT = "Chart from the forecasting repo: MASE per backtest fold for LightGBM, ETS, moving average, and seasonal naive. LightGBM is lowest in every fold."
 MM_ALT = "Monthly ROC AUC from October 2016 to August 2017"
+POD_ALT = ("Jira showing a blocked move to Done. The message says an agent claimed the work is done, but 0 of 2 "
+           "criteria have evidence. The Proof of Done panel behind it reads Unverified.")
 RB_ALT = "RiskBot screen after an upload, with a table of detected sensitive data showing type, category, text snippet, and confidence."
 
 
 def visual(slug):
+    if slug == "processguard":
+        return '<figure class="detail-visual is-diagram">' + diagrams.processguard_results_chart("ch-pg") + "</figure>"
+    if slug == "evidenceroute":
+        return '<figure class="detail-visual is-diagram">' + diagrams.evidenceroute_results_chart("ch-er") + "</figure>"
     if slug == "stocksafe":
         return '<figure class="detail-visual is-diagram">' + diagrams.stocksafe_results_chart("ch-ss") + "</figure>"
     if slug == "claimcheck":
@@ -295,6 +399,7 @@ def visual(slug):
     if slug == "ab-experimentation-framework":
         return '<figure class="detail-visual is-diagram">' + diagrams.ab_framework("dg-ab") + "</figure>"
     imgs = {
+        "proof-of-done": ("/assets/projects/proof-of-done-blocked", "-thumb", 640, 1305, 368, POD_ALT),
         "ml-model-monitoring": ("/assets/projects/monitoring-auc-over-time", "-thumb", 640, 990, 418, MM_ALT),
         "demand-forecasting-backtest": ("/assets/projects/forecasting-fold-mase", "-thumb", 640, 1262, 668, FC_ALT),
         "riskbot": ("/assets/riskbot-1", "-thumb", 800, 1600, 773, RB_ALT),

@@ -259,3 +259,161 @@ def stocksafe_results_chart(prefix):
              '<thead><tr><th scope="col">Strategy</th><th scope="col">Reservations accepted</th></tr></thead>'
              f'<tbody>{rows}</tbody></table>')
     return svg + table
+
+
+def processguard(prefix):
+    tid = f"{prefix}-title"
+    body = "".join([
+        _box(40, 50, 400, 200, "Question", "in plain language"),
+        _box(520, 50, 400, 200, "Code decides", "from stored results only", accent=True),
+        _box(520, 290, 400, 200, "Explanation", "cites claims, no numbers"),
+        _box(40, 290, 400, 200, "Verifier", "12 checks"),
+        _arrow(446, 150, 514, 150),
+        _arrow(720, 256, 720, 284),
+        _arrow(514, 390, 446, 390),
+    ])
+    return (
+        f'<svg viewBox="0 0 960 540" role="img" aria-labelledby="{tid}" xmlns="http://www.w3.org/2000/svg">'
+        f'<title id="{tid}">ProcessGuard: a plain-language question goes to code that decides the answer from stored '
+        f"results only, then to an explanation that cites claims instead of typing numbers, then to a verifier that "
+        f"runs 12 checks.</title>"
+        f"{body}</svg>"
+    )
+
+
+def evidenceroute(prefix):
+    tid = f"{prefix}-title"
+    body = "".join([
+        _box(40, 50, 400, 200, "Guardrails", "4 input rules", accent=True),
+        _box(520, 50, 400, 200, "Router", "logistic regression", accent=True),
+        _box(520, 290, 400, 200, "3 strategies", "built by teammates"),
+        _box(40, 290, 400, 200, "Cited answer", "from 75 SEC filings"),
+        _arrow(446, 150, 514, 150),
+        _arrow(720, 256, 720, 284),
+        _arrow(514, 390, 446, 390),
+    ])
+    return (
+        f'<svg viewBox="0 0 960 540" role="img" aria-labelledby="{tid}" xmlns="http://www.w3.org/2000/svg">'
+        f'<title id="{tid}">EvidenceRoute: a question passes 4 input guardrail rules, then a logistic regression '
+        f"router sends it to one of 3 strategies built by teammates, which gives a cited answer from 75 SEC "
+        f"filings.</title>"
+        f"{body}</svg>"
+    )
+
+
+def proof_of_done(prefix):
+    tid = f"{prefix}-title"
+    body = "".join([
+        _box(40, 50, 400, 200, "Criteria", "from the work item"),
+        _box(520, 50, 400, 200, "Evidence", "suggested, then accepted"),
+        _box(520, 290, 400, 200, "Fixed rules", "give the verdict", accent=True),
+        _box(40, 290, 400, 200, "Done gate", "allows or blocks"),
+        _arrow(446, 150, 514, 150),
+        _arrow(720, 256, 720, 284),
+        _arrow(514, 390, 446, 390),
+    ])
+    return (
+        f'<svg viewBox="0 0 960 540" role="img" aria-labelledby="{tid}" xmlns="http://www.w3.org/2000/svg">'
+        f'<title id="{tid}">Proof of Done: acceptance criteria from the work item lead to evidence that is suggested '
+        f"and then accepted by a person, fixed rules give the verdict, and the Done gate allows or blocks the "
+        f"move.</title>"
+        f"{body}</svg>"
+    )
+
+
+def _column(x, y, bw, base, cls, label):
+    """One column, square at the baseline and rounded at the data end, with its value above it."""
+    r = 4
+    d = (f"M{x:g},{base} V{y + r:g} Q{x:g},{y:g} {x + r:g},{y:g} H{x + bw - r:g} "
+         f"Q{x + bw:g},{y:g} {x + bw:g},{y + r:g} V{base} Z")
+    return (f'<path class="{cls}" d="{d}"/>'
+            f'<text class="ch-value" x="{x + bw / 2:g}" y="{y - 10:g}" text-anchor="middle">{label}</text>')
+
+
+def processguard_results_chart(prefix):
+    """Grouped column chart: the 60-question test, DeepSeek alone vs inside ProcessGuard.
+
+    Values are the reported results only (6 and 14 of 15, 3 and 21 of 24). Every bar is labeled.
+    """
+    tid, did = f"{prefix}-title", f"{prefix}-desc"
+    data = [("Right best scenario", 6, 14, 15), ("Right passing set", 3, 21, 24)]
+    left, right, top, base = 90, 620, 60, 330
+    scale = (base - top) / 100
+    bw, gap = 76, 6
+    parts = []
+    for v in (0, 25, 50, 75, 100):
+        y = base - v * scale
+        parts.append(f'<line class="ch-grid" x1="{left}" y1="{y:g}" x2="{right}" y2="{y:g}"/>')
+        parts.append(f'<text class="ch-tick" x="{left - 10}" y="{y + 5:g}" text-anchor="end">{v}%</text>')
+    width = right - left
+    for i, (name, alone, inside, n) in enumerate(data):
+        c = left + width * (0.25 + 0.5 * i)
+        parts.append(_column(c - bw - gap / 2, base - 100 * alone / n * scale, bw, base, "ch-s2", f"{alone} of {n}"))
+        parts.append(_column(c + gap / 2, base - 100 * inside / n * scale, bw, base, "ch-s1", f"{inside} of {n}"))
+        parts.append(f'<text class="ch-cat" x="{c:g}" y="{base + 28}" text-anchor="middle">{name}</text>')
+    parts.append(f'<line class="ch-axis" x1="{left}" y1="{base}" x2="{right}" y2="{base}"/>')
+    parts.append(f'<text class="ch-axis-title" x="{left + width / 2:g}" y="{base + 62}" text-anchor="middle">'
+                 f'60-question test on Dec 17, model on, earlier code</text>')
+    parts.append(f'<text class="ch-axis-title" transform="translate(22 {(top + base) / 2:g}) rotate(-90)" '
+                 f'text-anchor="middle">Share answered right</text>')
+    parts.append(f'<rect class="ch-s2" x="{left}" y="10" width="16" height="16" rx="3"/>'
+                 f'<text class="ch-legend" x="{left + 24}" y="24">DeepSeek alone</text>'
+                 f'<rect class="ch-s1" x="{left + 210}" y="10" width="16" height="16" rx="3"/>'
+                 f'<text class="ch-legend" x="{left + 234}" y="24">Inside ProcessGuard</text>')
+    desc = ("Right best scenario: DeepSeek alone 6 of 15, inside ProcessGuard 14 of 15. "
+            "Right set of passing scenarios: alone 3 of 24, inside ProcessGuard 21 of 24. "
+            "Measured on Dec 17 with the model on, on earlier code.")
+    svg = (f'<svg class="chart" viewBox="0 0 640 420" role="img" aria-labelledby="{tid} {did}" '
+           f'xmlns="http://www.w3.org/2000/svg">'
+           f'<title id="{tid}">DeepSeek alone vs inside ProcessGuard on the 60-question test</title>'
+           f'<desc id="{did}">{desc}</desc>{"".join(parts)}</svg>')
+    rows = "".join(f'<tr><th scope="row">{m}</th><td>{a} of {n}</td><td>{b} of {n}</td></tr>' for m, a, b, n in data)
+    table = ('<table class="visually-hidden"><caption>60-question test, model on, earlier code</caption>'
+             '<thead><tr><th scope="col">Measure</th><th scope="col">DeepSeek alone</th>'
+             '<th scope="col">Inside ProcessGuard</th></tr></thead>'
+             f'<tbody>{rows}</tbody></table>')
+    return svg + table
+
+
+def evidenceroute_results_chart(prefix):
+    """Column chart: router errors on 21 held-out questions, with the success bar set before the DistilBERT run.
+
+    Values are the reported results only (3, 5, and a mean of 3.33 over 3 seeds). Every bar is labeled.
+    """
+    tid, did = f"{prefix}-title", f"{prefix}-desc"
+    data = [("Logistic regression", 3, "3"), ("Naive Bayes", 5, "5"), ("DistilBERT", 10 / 3, "3.33")]
+    left, right, top, base = 80, 620, 40, 330
+    vmax = 6
+    scale = (base - top) / vmax
+    bw = 76
+    parts = []
+    for v in (0, 2, 4, 6):
+        y = base - v * scale
+        parts.append(f'<line class="ch-grid" x1="{left}" y1="{y:g}" x2="{right}" y2="{y:g}"/>')
+        parts.append(f'<text class="ch-tick" x="{left - 10}" y="{y + 5:g}" text-anchor="end">{v}</text>')
+    width = right - left
+    slot = width / len(data)
+    for i, (name, v, label) in enumerate(data):
+        c = left + slot * (i + 0.5)
+        parts.append(_column(c - bw / 2, base - v * scale, bw, base, "ch-s1", label))
+        parts.append(f'<text class="ch-cat" x="{c:g}" y="{base + 28}" text-anchor="middle">{name}</text>')
+    parts.append(f'<line class="ch-axis" x1="{left}" y1="{base}" x2="{right}" y2="{base}"/>')
+    ref_y = base - 3 * scale
+    parts.append(f'<line class="ch-ref" x1="{left}" y1="{ref_y:g}" x2="{right}" y2="{ref_y:g}"/>')
+    parts.append(f'<text class="ch-tick" x="{right + 8}" y="{ref_y + 5:g}">success bar</text>')
+    parts.append(f'<text class="ch-axis-title" x="{left + width / 2:g}" y="{base + 62}" text-anchor="middle">'
+                 f'Router (DistilBERT: mean of 3 seeds)</text>')
+    parts.append(f'<text class="ch-axis-title" transform="translate(22 {(top + base) / 2:g}) rotate(-90)" '
+                 f'text-anchor="middle">Errors, 21 held-out questions</text>')
+    desc = ("Logistic regression made 3 errors, naive Bayes 5, and DistilBERT a mean of 3.33 over 3 seeds. "
+            "The success bar for DistilBERT was 3 errors or fewer.")
+    svg = (f'<svg class="chart" viewBox="0 0 720 420" role="img" aria-labelledby="{tid} {did}" '
+           f'xmlns="http://www.w3.org/2000/svg">'
+           f'<title id="{tid}">Router errors on 21 held-out questions</title>'
+           f'<desc id="{did}">{desc}</desc>{"".join(parts)}</svg>')
+    rows = "".join(f'<tr><th scope="row">{n}</th><td>{label}</td></tr>' for n, _, label in data)
+    table = ('<table class="visually-hidden"><caption>Router errors on 21 held-out questions (DistilBERT: mean of '
+             '3 seeds)</caption>'
+             '<thead><tr><th scope="col">Router</th><th scope="col">Errors</th></tr></thead>'
+             f'<tbody>{rows}</tbody></table>')
+    return svg + table
