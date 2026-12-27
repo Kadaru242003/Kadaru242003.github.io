@@ -368,10 +368,11 @@ def processguard_results_chart(prefix):
            f'<title id="{tid}">DeepSeek alone vs inside ProcessGuard on the 60-question test</title>'
            f'<desc id="{did}">{desc}</desc>{"".join(parts)}</svg>')
     rows = "".join(f'<tr><th scope="row">{m}</th><td>{a} of {n}</td><td>{b} of {n}</td></tr>' for m, a, b, n in data)
-    table = ('<table class="visually-hidden"><caption>60-question test, model on, earlier code</caption>'
+    # The wrapper clips the table: a hidden table alone still widens the page on phones.
+    table = ('<div class="visually-hidden"><table><caption>60-question test, model on, earlier code</caption>'
              '<thead><tr><th scope="col">Measure</th><th scope="col">DeepSeek alone</th>'
              '<th scope="col">Inside ProcessGuard</th></tr></thead>'
-             f'<tbody>{rows}</tbody></table>')
+             f'<tbody>{rows}</tbody></table></div>')
     return svg + table
 
 
@@ -382,7 +383,7 @@ def evidenceroute_results_chart(prefix):
     """
     tid, did = f"{prefix}-title", f"{prefix}-desc"
     data = [("Logistic regression", 3, "3"), ("Naive Bayes", 5, "5"), ("DistilBERT", 10 / 3, "3.33")]
-    left, right, top, base = 80, 620, 40, 330
+    left, right, top, base = 80, 600, 40, 330
     vmax = 6
     scale = (base - top) / vmax
     bw = 76
@@ -412,8 +413,9 @@ def evidenceroute_results_chart(prefix):
            f'<title id="{tid}">Router errors on 21 held-out questions</title>'
            f'<desc id="{did}">{desc}</desc>{"".join(parts)}</svg>')
     rows = "".join(f'<tr><th scope="row">{n}</th><td>{label}</td></tr>' for n, _, label in data)
-    table = ('<table class="visually-hidden"><caption>Router errors on 21 held-out questions (DistilBERT: mean of '
+    # The wrapper clips the table: a hidden table alone still widens the page on phones.
+    table = ('<div class="visually-hidden"><table><caption>Router errors on 21 held-out questions (DistilBERT: mean of '
              '3 seeds)</caption>'
              '<thead><tr><th scope="col">Router</th><th scope="col">Errors</th></tr></thead>'
-             f'<tbody>{rows}</tbody></table>')
+             f'<tbody>{rows}</tbody></table></div>')
     return svg + table

@@ -111,6 +111,12 @@ PROJECTS = [
             ("Testing guide", "https://kadaru242003.github.io/proof-of-done/testing-instructions.html"),
             ("claimcheck", "/projects/claimcheck.html"),
         ],
+        "shots": [
+            ("proof-of-done-1", 430, "The verdict on a demo work item: a newer FAIL than PASS means not done.", "Verdict from fixed rules",
+             "Proof of Done panel in Jira with the verdict Contradicted, 1 of 2 criteria met, because the latest load test check is a FAIL."),
+            ("proof-of-done-2", 315, "Moving a demo work item to Done is blocked, and the message says what is missing.", "Blocked move to Done",
+             "Jira message that a move to Done failed. An agent said the work is done, but 0 of 2 criteria have evidence."),
+        ],
     },
     {
         "slug": "stocksafe",
@@ -376,8 +382,7 @@ def ul(items):
 
 FC_ALT = "Chart from the forecasting repo: MASE per backtest fold for LightGBM, ETS, moving average, and seasonal naive. LightGBM is lowest in every fold."
 MM_ALT = "Monthly ROC AUC from October 2016 to August 2017"
-POD_ALT = ("Jira showing a blocked move to Done. The message says an agent claimed the work is done, but 0 of 2 "
-           "criteria have evidence. The Proof of Done panel behind it reads Unverified.")
+POD_ALT = "Proof of Done panel in Jira with the verdict Contradicted, 1 of 2 criteria met, because the latest load test check is a FAIL."
 RB_ALT = "RiskBot screen after an upload, with a table of detected sensitive data showing type, category, text snippet, and confidence."
 
 
@@ -399,7 +404,7 @@ def visual(slug):
     if slug == "ab-experimentation-framework":
         return '<figure class="detail-visual is-diagram">' + diagrams.ab_framework("dg-ab") + "</figure>"
     imgs = {
-        "proof-of-done": ("/assets/projects/proof-of-done-blocked", "-thumb", 640, 1305, 368, POD_ALT),
+        "proof-of-done": ("/assets/proof-of-done-1", "-thumb", 800, 922, 496, POD_ALT),
         "ml-model-monitoring": ("/assets/projects/monitoring-auc-over-time", "-thumb", 640, 990, 418, MM_ALT),
         "demand-forecasting-backtest": ("/assets/projects/forecasting-fold-mase", "-thumb", 640, 1262, 668, FC_ALT),
         "riskbot": ("/assets/riskbot-1", "-thumb", 800, 1600, 773, RB_ALT),

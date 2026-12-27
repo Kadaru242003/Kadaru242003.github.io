@@ -60,7 +60,7 @@
           <a href="https://kadaru242003.github.io/proof-of-done/testing-instructions.html">Testing guide<span class="visually-hidden">: Proof of Done</span></a>
           <a href="/projects/claimcheck.html">claimcheck<span class="visually-hidden">: Proof of Done</span></a>
         </p>
-        <figure class="detail-visual"><img src="/assets/projects/proof-of-done-blocked.webp" srcset="/assets/projects/proof-of-done-blocked-thumb.webp 640w, /assets/projects/proof-of-done-blocked.webp 1305w" sizes="(min-width: 1040px) 976px, 100vw" width="1305" height="368" fetchpriority="high" alt="Jira showing a blocked move to Done. The message says an agent claimed the work is done, but 0 of 2 criteria have evidence. The Proof of Done panel behind it reads Unverified."></figure>
+        <figure class="detail-visual"><img src="/assets/proof-of-done-1.webp" srcset="/assets/proof-of-done-1-thumb.webp 800w, /assets/proof-of-done-1.webp 922w" sizes="(min-width: 1040px) 976px, 100vw" width="922" height="496" fetchpriority="high" alt="Proof of Done panel in Jira with the verdict Contradicted, 1 of 2 criteria met, because the latest load test check is a FAIL."></figure>
       </header>
 
       <div class="detail-body">
@@ -101,6 +101,29 @@
       <section class="section reveal" aria-labelledby="limits-title">
         <h2 id="limits-title">Limits</h2>
         <p>Documents are matched by title only. The app does not read pull requests or builds yet, which software teams would want most. The gate attaches only to projects that do not share their workflow, and Jira does not run it when an item is created in Done or moved between projects.</p>
+      </section>
+
+      <section class="section reveal" aria-labelledby="shots-title">
+        <h2 id="shots-title">Screenshots</h2>
+        <p>Select a screenshot to enlarge it.</p>
+        <ul class="shots">
+          <li>
+            <figure>
+              <a href="/assets/proof-of-done-1.webp" data-lightbox data-caption="The verdict on a demo work item: a newer FAIL than PASS means not done.">
+                <img src="/assets/proof-of-done-1-thumb.webp" width="800" height="430" loading="lazy" alt="Proof of Done panel in Jira with the verdict Contradicted, 1 of 2 criteria met, because the latest load test check is a FAIL.">
+              </a>
+              <figcaption>Verdict from fixed rules</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <a href="/assets/proof-of-done-2.webp" data-lightbox data-caption="Moving a demo work item to Done is blocked, and the message says what is missing.">
+                <img src="/assets/proof-of-done-2-thumb.webp" width="800" height="315" loading="lazy" alt="Jira message that a move to Done failed. An agent said the work is done, but 0 of 2 criteria have evidence.">
+              </a>
+              <figcaption>Blocked move to Done</figcaption>
+            </figure>
+          </li>
+        </ul>
       </section>
 
       <section class="section reveal" aria-labelledby="stack-title">
